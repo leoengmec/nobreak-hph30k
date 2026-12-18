@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nobreak Delta HPH-30K — ações</title>
+<meta name="claude:search" content="Cartões de ação para recuperar um nobreak trifásico Delta Ultron HPH-30K que ficou em bypass após desligamento por bateria baixa. Cada cartão traz prazo, responsável, passos e critério de aceite, com caixa para marcar como feito e barra de progresso. Funciona como checklist de manutenção ou quadro de tarefas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--card:#141f4a;--line:#24306a;--ink:#eef1ff;--mute:#a9b2dc;--r:#e8452c;--y:#f7e463;--c:#4fc1c6;--b:#6f80ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 18px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:grid;gap:14px;margin-bottom:22px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1.05}
+.sub{color:var(--mute);max-width:70ch}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--r),var(--y),var(--c));transition:width .3s}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px;color:var(--mute)}
+.meta b{color:var(--ink);font-size:20px;font-family:"Red Hat Display"}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;color:#0b1433}
+.t0{background:var(--r);color:#fff}.t1{background:var(--y)}.t2{background:var(--c)}.t3{background:var(--b);color:#fff}
+button.reset{margin-inline-start:auto;background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:0 14px;min-height:44px;font:inherit;cursor:pointer}
+button.reset:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+</style>
+<div class="wrap">
+<header>
+<h1>Nobreak Delta HPH-30K: carga em bypass, baterias sem autonomia</h1>
+<p class="sub">Falta de energia às 13:33 → bateria durou cerca de 1 s → desligamento por bateria baixa. Reinício às 14:00 e, desde então, a carga está direto na rede, sem proteção. Marque cada cartão quando for concluído.</p>
+<div class="bar" aria-hidden="true"><i id="pg"></i></div>
+<div class="meta"><span><b id="cnt">0/0</b> concluídas</span>
+<div class="legend"><span class="tag t0">Imediato</span><span class="tag t1">Hoje</span><span class="tag t2">Até 7 dias</span><span class="tag t3">Rotina</span></div>
+<button class="reset" id="rst" type="button">Desmarcar tudo</button></div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start;transition:opacity .2s}
+.card.done{opacity:.5}
+.card.done h3{text-decoration:line-through}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.n{font-family:"Red Hat Display";font-weight:800;font-size:15px;color:var(--mute)}
+h3{font-size:20px;line-height:1.2}
+.who{font-size:14px;color:var(--mute)}
+ol{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.ok{font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.ok span{color:var(--c);font-weight:600}
+.warn{font-size:14px;color:var(--y)}
+label.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}
+label.chk input{width:22px;height:22px;accent-color:var(--c)}
+</style>
+<section class="grid" id="grid" aria-label="Cartões de ação"></section>
+
+<style>
+.foot{margin-top:28px;color:var(--mute);font-size:14px;max-width:80ch}
+</style>
+<p class="foot">Base: log de eventos (registros 179–196), placa HPH-30K-B (série Z1F20400008WV) e manual Delta Ultron HPH 20/30/40 kVA. A tensão do banco de baterias chega a centenas de Vdc: os cartões 5 a 8 são só para pessoal habilitado em NR-10, com EPI.</p>
+</div>
+
+<script>
+{
+const A=[
+{p:0,t:"Ler o alarme ativo",w:"Operador SMP · painel",s:["No painel, navegue com ▼/▲ e ↵ até a tela de alarmes (ícone “!” no canto do display).","Anote ou fotografe todos os alarmes ativos.","Confirme que o LED FAULT continua apagado."],ok:"Lista de alarmes registrada; nenhum alarme de falha de inversor ou de bypass."},
+{p:0,t:"Transferir a carga para o inversor",w:"Operador SMP · painel",s:["Confira: chave de bypass manual em NORMAL; disjuntores de entrada, de bypass e de bateria ligados.","Segure ON até ouvir o bip e solte.","Acompanhe: SOFTSTART → LOAD ON INVERTER (cerca de 30 a 60 s)."],ok:"LED NORMAL verde, BYPASS apagado, log mostrando LOAD ON INVERTER.",x:"Mesmo no inversor, a carga cai na próxima falta de energia enquanto o banco não for trocado."},
+{p:1,t:"Comunicar o risco",w:"Supervisor SMP",s:["Avise os responsáveis pelas cargas críticas (TI/CPD) de que o nobreak está sem autonomia.","Peça que servidores e equipamentos sensíveis tenham desligamento ordenado ou backup em dia.","Evite manobras na rede elétrica que alimenta o nobreak até a troca do banco."],ok:"Comunicação registrada (e-mail ou SEI)."},
+{p:1,t:"Teste rápido de bateria pelo painel",w:"Operador SMP · fora do expediente",s:["Main Menu → Maintenance → 2.7 Control & Test → BATT TEST → 10 SEC.","Só faça com a carga no inversor e fora do horário crítico.","Registre o resultado e os alarmes gerados."],ok:"Resultado registrado. Reprovação confirma o diagnóstico de banco sem capacidade.",x:"Com o banco nesse estado, o teste pode derrubar a carga. Faça fora do expediente."},
+{p:2,t:"Inspeção e medição do banco",w:"Técnico NR-10 · contrato ou equipe",s:["Com a carga no inversor, meça a tensão total do banco e a de cada bloco de 12 V em flutuação (esperado: 13,5 a 13,8 V).","Verifique fusíveis, disjuntor e cabos do banco e o torque dos terminais.","Procure blocos estufados, com vazamento ou aquecidos (termografia, se houver).","Se possível, meça condutância ou impedância de cada bloco."],ok:"Planilha bloco a bloco + fotos. Laudo dizendo se é defeito pontual (fusível, conexão) ou fim de vida."},
+{p:2,t:"Acionar contrato ou especificar a compra",w:"Supervisor SMP",s:["Verifique a cobertura de garantia ou de contrato de manutenção do nobreak.","Especificação: banco completo, com o mesmo modelo, capacidade (Ah) e quantidade de blocos da etiqueta do gabinete ou do manual.","Inclua no objeto: serviço de troca, descarte ambientalmente correto e teste de autonomia."],ok:"Chamado aberto ou processo de aquisição instruído."},
+{p:2,t:"Trocar o banco completo",w:"Técnico NR-10",s:["Carga no inversor; abra o disjuntor da bateria (o retificador continua alimentando a carga).","Troque todos os blocos, sem misturar baterias novas com velhas; confira a polaridade e o torque.","Meça a tensão total antes de fechar o disjuntor da bateria."],ok:"Banco novo ligado, sem alarme de bateria; data de instalação etiquetada."},
+{p:2,t:"Comissionar após a troca",w:"Técnico NR-10 + SMP",s:["Recarga de 8 a 24 h.","BATT TEST → DEEP.","Fora do expediente, simule uma falta de energia abrindo o disjuntor de entrada principal; cronometre a autonomia com a carga real."],ok:"Autonomia medida e registrada; o nobreak volta sozinho ao modo normal quando a energia retorna."},
+{p:3,t:"Ajustar data e hora",w:"Assistência técnica Delta",s:["O relógio está 1 dia adiantado (marca 26-12-19 em 18/12/2026).","Maintenance → 2.6 Real Time Clock; o ajuste deve pedir a senha de serviço.","Faça na mesma visita técnica."],ok:"Log com data e hora corretas."},
+{p:3,t:"Incluir no plano de manutenção",w:"Supervisor SMP",s:["Teste de bateria de 10 s a cada mês e DEEP a cada semestre.","Medição de tensão e condutância por bloco uma vez por ano.","Troca preventiva do banco por idade, conforme a vida útil indicada pelo fabricante das baterias.","Leitura mensal do log de eventos."],ok:"Rotinas cadastradas no plano de manutenção."}
+];
+const K="hph30k-acoes-v1",T=["Imediato","Hoje","Até 7 dias","Rotina"];
+let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const g=document.getElementById("grid");
+g.innerHTML=A.map((a,i)=>`<article class="card${st[i]?" done":""}" id="c${i}">
+<div class="top"><span class="n">${i+1}</span><span class="tag t${a.p}">${T[a.p]}</span></div>
+<h3>${a.t}</h3><div class="who">${a.w}</div>
+<ol>${a.s.map(s=>`<li>${s}</li>`).join("")}</ol>
+${a.x?`<div class="warn">⚠ ${a.x}</div>`:""}
+<div class="ok"><span>Aceite:</span> ${a.ok}</div>
+<label class="chk"><input type="checkbox" id="k${i}" data-i="${i}"${st[i]?" checked":""}> Concluída</label>
+</article>`).join("");
+const pg=document.getElementById("pg"),cnt=document.getElementById("cnt");
+function up(){const d=A.filter((a,i)=>st[i]).length;cnt.textContent=d+"/"+A.length;pg.style.width=(100*d/A.length)+"%"}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}up()}
+g.addEventListener("change",e=>{const i=e.target.dataset.i;if(i==null)return;st[i]=e.target.checked;document.getElementById("c"+i).classList.toggle("done",e.target.checked);save()});
+document.getElementById("rst").addEventListener("click",()=>{st={};g.querySelectorAll("input").forEach(c=>c.checked=false);g.querySelectorAll(".card").forEach(c=>c.classList.remove("done"));save()});
+addEventListener("claude:export",e=>e.detail.setRows("#grid",A.map((a,i)=>({"Nº":i+1,"Prazo":T[a.p],"Ação":a.t,"Responsável":a.w,"Passos":a.s.join(" | "),"Aceite":a.ok,"Concluída":st[i]?"sim":"não"}))));
+up();
+}
+</script>
+</body>
+</html>
